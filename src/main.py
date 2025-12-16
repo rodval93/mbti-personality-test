@@ -1,5 +1,13 @@
 import csv
 
+def calculate_mbti(scores):
+    mbti = ""
+    mbti += "E" if scores["E"] >= scores["I"] else "I"
+    mbti += "S" if scores["S"] >= scores["N"] else "N"
+    mbti += "T" if scores["T"] >= scores["F"] else "F"
+    mbti += "J" if scores["J"] >= scores["P"] else "P"
+    return mbti
+
 
 def get_questions():
     return [
@@ -64,6 +72,9 @@ def main():
         print()
 
     print("Final scores:", scores)
+    
+    mbti_type = calculate_mbti(scores)
+    print("Your MBTI personality type is:", mbti_type)
 
 
 if __name__ == "__main__":
