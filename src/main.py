@@ -1,5 +1,20 @@
 import csv
 
+def get_mbti_description(mbti_type):
+    descriptions = {
+        "INTJ": "Strategic, logical, and independent thinkers.",
+        "INTP": "Curious, analytical, and abstract thinkers.",
+        "ENTJ": "Confident leaders who value efficiency.",
+        "ENTP": "Energetic innovators who love new ideas.",
+        "INFJ": "Insightful, idealistic, and principled.",
+        "INFP": "Thoughtful, empathetic, and values-driven.",
+        "ENFJ": "Charismatic, supportive, and organized.",
+        "ENFP": "Enthusiastic, creative, and people-focused.",
+    }
+    return descriptions.get(mbti_type, "A unique and complex personality type.")
+
+
+
 def calculate_mbti(scores):
     mbti = ""
     mbti += "E" if scores["E"] >= scores["I"] else "I"
@@ -75,6 +90,8 @@ def main():
     
     mbti_type = calculate_mbti(scores)
     print("Your MBTI personality type is:", mbti_type)
+    description = get_mbti_description(mbti_type)
+    print(description)
 
 
 if __name__ == "__main__":
